@@ -86,7 +86,7 @@ allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-pictur
 """
 
 with gr.Blocks() as demo:
-    gr.Markdown("# Study Bot with Spotify Player")
+    gr.Markdown("# Study Bot")
 
     with gr.Row():
         chatbot = gr.Chatbot(label="Study Bot")
