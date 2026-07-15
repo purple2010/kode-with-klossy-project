@@ -78,21 +78,6 @@ def respond(message, history):
     
     return response.choices[0].message.content.strip()
 
-def calculate(a, op, b):
-    try:
-        if op == "+":
-            return a + b
-        elif op == "-":
-            return a - b
-        elif op == "*":
-            return a * b
-        elif op == "/":
-            if b == 0:
-                return "Cannot divide by zero"
-            return a / b
-    except:
-        return "Error"
-
 spotify_widget = """
 <iframe style="border-radius:12px"
 src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
@@ -102,74 +87,128 @@ allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-pictur
 """
 
 with gr.Blocks() as demo:
-    # with gr.Tab():
-        with gr.Tab("Chatbot"):
-            gr.Markdown("# 📚 StudyBot")
-            gr.ChatInterface(respond)
 
-        with gr.Tab("Timer"):
-            gr.Markdown("## ⏱ Timer")
-            minutes_input = gr.Number(label="Duration (in minutes)", value=1, precision=0)
+    with gr.Tab("Chatbot"):
+        gr.Markdown("# 📚 StudyBot")
+        gr.ChatInterface(respond)
+
+    with gr.Tab("Timer"):
+        gr.Markdown("## ⏱ Timer")
+        minutes_input = gr.Number(label="Duration (in minutes)", value=1, precision=0)
             
 
-            with gr.Row():
-                
-                start = gr.Button("▶")
+        with gr.Row():
+            
+            start = gr.Button("▶")
 
-                pause = gr.Button("⏸")
+            pause = gr.Button("⏸")
 
-                reset = gr.Button("🔄")
-            timer_display = gr.Textbox(label="Timer", value="00:00")
+            reset = gr.Button("🔄")
+        timer_display = gr.Textbox(label="Timer", value="00:00")
 
-            def run_countdown(minutes):
-                total_seconds = int(minutes * 60)
-                while total_seconds >= 0:
-                    mins, secs = divmod(total_seconds, 60)
-                    yield f"{mins:02d}:{secs:02d}"
-                    time.sleep(1)
-                    total_seconds -= 1
-                yield "Time's up!"
+        def run_countdown(minutes):
+            total_seconds = int(minutes * 60)
+            while total_seconds >= 0:
+                mins, secs = divmod(total_seconds, 60)
+                yield f"{mins:02d}:{secs:02d}"
+                time.sleep(1)
+                total_seconds -= 1
+            yield "Time's up!"
 
-            start.click(run_countdown, inputs=minutes_input, outputs=timer_display)
+        start.click(run_countdown, inputs=minutes_input, outputs=timer_display)
 
-        with gr.Tab("Music"):
+    with gr.Tab("Music"):
 
-            gr.Markdown("## 🎵 Music")
-            gr.HTML(spotify_widget)
+        gr.Markdown("## 🎵 Music")
+        gr.HTML(spotify_widget)
     
-        with gr.Tab("Calculator"):
+    with gr.Tab("Calculator"):
             
-            gr.Markdown("## 🧮 Calculator")
+        gr.Markdown("## 🧮 Calculator")
+        display = gr.Textbox(
+            value="",
+            show_label=False,
+            interactive=False,
+        )
 
-            num1 = gr.Number(label="First")
+        expression = gr.State("")
 
-            op = gr.Dropdown(
-                ["+","-","*","/"],
-                value="+"
-            )
-            num2 = gr.Number(label="Second")
+        def press(value, current):
+            current += value
+            return current, current
 
-            result = gr.Textbox(label="Answer")
+        def clear():
+            return "", ""
 
-            calc = gr.Button("Calculate")
+        def backspace(current):
+            current = current[:-1]
+            return current, current
 
-            calc.click(
-                calculate,
-                [num1, op, num2],
-                result
-            )
+        def calculate(current):
+            try:
+                answer = str(eval(current))
+                return answer, answer
+            except:
+                return "Error", ""
 
-        with gr.Tab("Notebook"):
+        with gr.Row():
+            clear_btn = gr.Button("C")
+            back_btn = gr.Button("⌫")
+            divide_btn = gr.Button("÷")
 
-            gr.Markdown("## 📝 Drawing Book")
+        with gr.Row():
+            btn7 = gr.Button("7")
+            btn8 = gr.Button("8")
+            btn9 = gr.Button("9")
+            mult_btn = gr.Button("×")
 
-            drawing = gr.ImageEditor(
-                label="Draw here"
-            )
+        with gr.Row():
+            btn4 = gr.Button("4")
+            btn5 = gr.Button("5")
+            btn6 = gr.Button("6")
+            minus_btn = gr.Button("−")
 
-            gr.Markdown("---")
-            gr.Markdown("## 📝 Notepad")
-            notes = gr.TextArea(label="Type your notes...")
+        with gr.Row():
+            btn1 = gr.Button("1")
+            btn2 = gr.Button("2")
+            btn3 = gr.Button("3")
+            plus_btn = gr.Button("+")
+
+        with gr.Row():
+            btn0 = gr.Button("0")
+            dot_btn = gr.Button(".")
+            equal_btn = gr.Button("=", variant="primary")
+
+        btn0.click(lambda s: press("0", s), expression, [display, expression])
+        btn1.click(lambda s: press("1", s), expression, [display, expression])
+        btn2.click(lambda s: press("2", s), expression, [display, expression])
+        btn3.click(lambda s: press("3", s), expression, [display, expression])
+        btn4.click(lambda s: press("4", s), expression, [display, expression])
+        btn5.click(lambda s: press("5", s), expression, [display, expression])
+        btn6.click(lambda s: press("6", s), expression, [display, expression])
+        btn7.click(lambda s: press("7", s), expression, [display, expression])
+        btn8.click(lambda s: press("8", s), expression, [display, expression])
+        btn9.click(lambda s: press("9", s), expression, [display, expression])
+        plus_btn.click(lambda s: press("+", s), expression, [display, expression])
+        minus_btn.click(lambda s: press("-", s), expression, [display, expression])
+        mult_btn.click(lambda s: press("*", s), expression, [display, expression])
+        divide_btn.click(lambda s: press("/", s), expression, [display, expression])
+        dot_btn.click(lambda s: press(".", s), expression, [display, expression])
+        clear_btn.click(clear, outputs=[display, expression])
+        back_btn.click(backspace, expression, [display, expression])
+        equal_btn.click(calculate, expression, [display, expression])
+
+    with gr.Tab("Notebook"):
+
+        gr.Markdown("## 📝 Drawing Book")
+
+        drawing = gr.ImageEditor(
+            label="Draw here"
+        )
+
+        gr.Markdown("---")
+        gr.Markdown("## 📝 Notepad")
+        notepad = gr.TextArea(label="Type your notes...")
             
 
 demo.launch()
