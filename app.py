@@ -49,7 +49,7 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
   top_chunks = []
 
   for i in top_indices:
-    top_chunks.append(text_chunks)
+    top_chunks.append(text_chunks[i])
 
   return top_chunks
 
@@ -57,8 +57,12 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
 client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
 
 def respond(message, history):
-    
-    messages = [{"role": "system", "content": "You are a helpful chatbot that can teach Python and explain other coding concepts."}]
+    top_chunks = get_top_chunks(
+        message,
+        chunk_embeddings,
+        cleaned_chunks
+    )
+    messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python and explain other coding concepts. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
     
     if history:
         messages.extend(history)
