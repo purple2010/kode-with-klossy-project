@@ -101,8 +101,7 @@ allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-pictur
 """
 
 with gr.Blocks() as demo:
-
-    with gr.Tab():
+    # with gr.Tab():
         with gr.Tab("Chatbot"):
             gr.Markdown("# 📚 StudyBot")
             gr.ChatInterface(respond)
