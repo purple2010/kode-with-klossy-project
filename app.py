@@ -57,6 +57,10 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
 client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
 
 def respond(message, history):
+    # If history is None, initialize it as an empty list
+    if history is None:
+        history = []
+
     top_chunks = get_top_chunks(
         message,
         chunk_embeddings,
@@ -65,8 +69,10 @@ def respond(message, history):
     context = "\n".join(top_chunks)
     messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python and explain other coding concepts. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
     
-    if history:
-        messages.extend(history)
+    # Convert Gradio history into model history format
+    for user_msg, bot_msg in history:
+        messages.append({"role": "user", "content": user_msg})
+        messages.append({"role": "assistant", "content": bot_msg})
         
     messages.append({"role": "user", "content": message})
     
@@ -75,7 +81,13 @@ def respond(message, history):
         temperature=0.2
     )
     
-    return response.choices[0].message.content.strip()
+    bot_reply = response.choices[0].message.content.strip()
+
+    # Append new message pair to history
+    history = history + [(message, bot_reply)]
+    return history
+
+
 
 spotify_widget = """
 <iframe style="border-radius:12px"
