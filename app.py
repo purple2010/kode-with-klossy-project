@@ -53,8 +53,8 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
 
   return top_chunks
 
-
-client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
+client = InferenceClient("Qwen/Qwen3-4B-Instruct")
+#client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
 
 def respond(message, history):
     top_chunks = get_top_chunks(
