@@ -124,12 +124,12 @@ with gr.Blocks() as demo:
                 total_seconds = int(minutes * 60)
                 while total_seconds >= 0:
                     mins, secs = divmod(total_seconds, 60)
-                    yield f"{mins:02d}:{secs:02d}"
-                    time.sleep(1)
-                    total_seconds -= 1
-                yield "Time's up!"
+                    yield f"{mins:02d}:{secs:02d}"
+                    time.sleep(1)
+                    total_seconds -= 1
+                yield "Time's up!"
 
-            start_btn.click(run_countdown, inputs=minutes_input, outputs=timer_display)
+            start_btn.click(run_countdown, inputs=minutes_input, outputs=timer_display)
 
         with gr.Tab("Music"):
 
