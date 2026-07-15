@@ -77,6 +77,22 @@ def respond(message, history):
     
     return response.choices[0].message.content.strip()
 
-chatbot = gr.ChatInterface(respond)
+spotify_widget = """
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
+width="100%" height="352" frameBorder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+"""
 
-chatbot.launch()
+with gr.Blocks() as demo:
+    gr.Markdown("# Study Bot with Spotify Player")
+
+    with gr.Row():
+        chatbot = gr.Chatbot(label="Study Bot")
+        gr.HTML(spotify_widget)
+
+    msg = gr.Textbox(label="Ask me anything about Python!")
+    msg.submit(respond, [msg, chatbot], chatbot)
+
+demo.launch()
