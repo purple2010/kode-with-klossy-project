@@ -121,7 +121,7 @@ with gr.Blocks() as demo:
             timer_display = gr.Textbox(label="Timer", value="00:00")
 
             def run_countdown(minutes):
-                total_seconds = int(minutes * 60)
+                total_seconds = int(minutes * 60)
                 while total_seconds >= 0:
                     mins, secs = divmod(total_seconds, 60)
                     yield f"{mins:02d}:{secs:02d}"
