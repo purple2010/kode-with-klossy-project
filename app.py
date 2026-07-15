@@ -57,67 +57,26 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
 client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
 
 def respond(message, history):
-    
-    if history is None:
-        history = []
-
-    
     top_chunks = get_top_chunks(
         message,
         chunk_embeddings,
         cleaned_chunks
     )
     context = "\n".join(top_chunks)
-
+    messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python and explain other coding concepts. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
     
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "You are a helpful chatbot that can teach Python and explain other coding concepts. "
-                f"Use the following knowledge base when answering.\n\nKnowledge Base:\n{context}"
-            )
-        }
-    ]
-
-    
-    for user_msg, bot_msg in history:
-        messages.append({"role": "user", "content": user_msg})
-        messages.append({"role": "assistant", "content": bot_msg})
-
-    
+    if history:
+        messages.extend(history)
+        
     messages.append({"role": "user", "content": message})
-
     
     response = client.chat_completion(
         messages,
         temperature=0.2
     )
+    
+    return response.choices[0].message.content.strip()
 
-    bot_reply = response.choices[0].message.content.strip()
+chatbot = gr.ChatInterface(respond)
 
-   
-    history = history + [(message, bot_reply)]
-    return history
-
-
-
-spotify_widget = """
-<iframe style="border-radius:12px"
-src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
-width="300" height="152" frameBorder="0"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
-</iframe>
-"""
-
-with gr.Blocks() as demo:
-    gr.Markdown("# Study Bot")
-
-    with gr.Row():
-        chatbot = gr.Chatbot(label="Study Bot")
-        gr.HTML(spotify_widget)
-
-    msg = gr.Textbox(label="Ask me anything!")
-    msg.submit(respond, [msg, chatbot], chatbot)
-
-demo.launch()
+chatbot.launch()
