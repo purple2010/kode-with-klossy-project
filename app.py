@@ -91,14 +91,23 @@ def calculate(a, op, b):
             return a / b
     except:
         return "Error"
+
+spotify_widget = """
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
+width="100%" height="352" frameBorder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+"""
+
 with gr.Blocks() as demo:
 
-    gr.Markdown("# 📚 StudyBot")
+    with gr.Tab():
+        with gr.Tab("Chatbot"):
+            gr.Markdown("# 📚 StudyBot")
+            gr.ChatInterface(respond)
 
-    with gr.Row():
-
-        with gr.Column(scale=1):
-
+        with gr.Tab("Timer"):
             gr.Markdown("## ⏱ Timer")
 
             timer = gr.Textbox(
@@ -115,16 +124,13 @@ with gr.Blocks() as demo:
                 reset = gr.Button("🔄")
 
 
-        with gr.Column(scale=5):
-
-            gr.ChatInterface(respond)
-
-        with gr.Column(scale=1):
+        with gr.Tab("Music"):
 
             gr.Markdown("## 🎵 Music")
-
-            gr.Markdown("---")
-
+            gr.HTML(spotify_widget)
+    
+        with gr.Tab("Calculator"):
+            
             gr.Markdown("## 🧮 Calculator")
 
             num1 = gr.Number(label="First")
@@ -145,7 +151,7 @@ with gr.Blocks() as demo:
                 result
             )
 
-            gr.Markdown("---")
+        with gr.Tab("Notebook"):
 
             gr.Markdown("## 📝 Notebook")
 
