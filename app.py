@@ -122,8 +122,18 @@ with gr.Blocks() as demo:
         with gr.Column(scale=1):
 
             gr.Markdown("## 🎵 Music")
-            spotify_widget = "<iframe style="border-radius:12px"src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"width="300" height="152" frameBorder="0"allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>"
+            spotify_widget = """
+            <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
+            width="300"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+            """
 
+            
             gr.Markdown("---")
 
             gr.Markdown("## 🧮 Calculator")
