@@ -4,6 +4,7 @@ from huggingface_hub import InferenceClient
 # import libraries 
 from sentence_transformers import SentenceTransformer
 import torch
+import time
 
 # read text 1 and save in variable
 with open("python_knowledge_base1.txt", "r", encoding="utf-8") as file:
