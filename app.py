@@ -62,6 +62,7 @@ def respond(message, history):
         chunk_embeddings,
         cleaned_chunks
     )
+    context = "\n".join(top_chunks)
     messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python and explain other coding concepts. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
     
     if history:
