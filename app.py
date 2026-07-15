@@ -77,6 +77,80 @@ def respond(message, history):
     
     return response.choices[0].message.content.strip()
 
-chatbot = gr.ChatInterface(respond)
+def calculate(a, op, b):
+    try:
+        if op == "+":
+            return a + b
+        elif op == "-":
+            return a - b
+        elif op == "*":
+            return a * b
+        elif op == "/":
+            if b == 0:
+                return "Cannot divide by zero"
+            return a / b
+    except:
+        return "Error"
+with gr.Blocks() as demo:
 
-chatbot.launch()
+    gr.Markdown("# 📚 StudyBot")
+
+    with gr.Row():
+
+        with gr.Column(scale=1):
+
+            gr.Markdown("## ⏱ Timer")
+
+            timer = gr.Textbox(
+                value="00:00:00",
+                interactive=False
+            )
+
+            with gr.Row():
+
+                start = gr.Button("▶")
+
+                pause = gr.Button("⏸")
+
+                reset = gr.Button("🔄")
+
+
+        with gr.Column(scale=5):
+
+            gr.ChatInterface(respond)
+
+        with gr.Column(scale=1):
+
+            gr.Markdown("## 🎵 Music")
+
+            gr.Markdown("---")
+
+            gr.Markdown("## 🧮 Calculator")
+
+            num1 = gr.Number(label="First")
+
+            op = gr.Dropdown(
+                ["+","-","*","/"],
+                value="+"
+            )
+            num2 = gr.Number(label="Second")
+
+            result = gr.Textbox(label="Answer")
+
+            calc = gr.Button("Calculate")
+
+            calc.click(
+                calculate,
+                [num1, op, num2],
+                result
+            )
+
+            gr.Markdown("---")
+
+            gr.Markdown("## 📝 Notebook")
+
+            notebook = gr.ImageEditor(
+                label="Draw here"
+            )
+
+demo.launch()
