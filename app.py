@@ -129,7 +129,7 @@ with gr.Blocks() as demo:
                     total_seconds -= 1
                 yield "Time's up!"
 
-            start_btn.click(run_countdown, inputs=minutes_input, outputs=timer_display)
+            start.click(run_countdown, inputs=minutes_input, outputs=timer_display)
 
         with gr.Tab("Music"):
 
