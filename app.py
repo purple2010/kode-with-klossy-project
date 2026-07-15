@@ -92,7 +92,7 @@ with gr.Blocks() as demo:
         chatbot = gr.Chatbot(label="Study Bot")
         gr.HTML(spotify_widget)
 
-    msg = gr.Textbox(label="Ask me anything about Python!")
+    msg = gr.Textbox(label="Ask me anything!")
     msg.submit(respond, [msg, chatbot], chatbot)
 
 demo.launch()
