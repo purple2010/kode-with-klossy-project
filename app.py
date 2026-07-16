@@ -87,16 +87,16 @@ allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-pictur
 """
 css = """
 body {
-    background: #511b96;
+    background: #511b96 !important;
 }
 .gradio-container {
-    background: #a2c8f5;
+    background: #a2c8f5 !important;
 }
 h1, h2, h3, p, label {
-    color: #1a3d96;
+    color: #1a3d96 !important;
 }
 button {
-    color: #d6baff;
+    color: #d6baff !important;
 }
 """
 with gr.Blocks() as demo:
@@ -105,32 +105,7 @@ with gr.Blocks() as demo:
         gr.Markdown("# 📚 StudyBot")
         gr.ChatInterface(respond)
 
-    '''    
-    with gr.Tab("Timer"):
-        gr.Markdown("## ⏱ Timer")
-        minutes_input = gr.Number(label="Duration (in minutes)", value=1, precision=0)
-            
 
-        with gr.Row():
-            
-            start = gr.Button("▶")
-
-            pause = gr.Button("⏸")
-
-            reset = gr.Button("🔄")
-        timer_display = gr.Textbox(label="Timer", value="00:00")
-
-        def run_countdown(minutes):
-            total_seconds = int(minutes * 60)
-            while total_seconds >= 0:
-                mins, secs = divmod(total_seconds, 60)
-                yield f"{mins:02d}:{secs:02d}"
-                time.sleep(1)
-                total_seconds -= 1
-            yield "Time's up!"
-
-        start.click(run_countdown, inputs=minutes_input, outputs=timer_display)
-        '''
     with gr.Tab("Timer"):
         min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
         with gr.Row():
