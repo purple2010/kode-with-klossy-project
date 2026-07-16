@@ -188,11 +188,11 @@ with gr.Blocks(css=css) as demo:
                 False
             )
 
-        start_btn.click(start, inputs=min_input, outputs=[timer_display,remaining_min,original_min,running])
+        start.click(start, inputs=min_input, outputs=[timer_display,remaining_min,original_min,running])
 
-        pause_btn.click(pause,inputs=running,outputs=running)
+        pause.click(pause,inputs=running,outputs=running)
 
-        reset_btn.click(reset,inputs=original_min,outputs=[timer_display,remaining_min,running])
+        reset.click(reset,inputs=original_min,outputs=[timer_display,remaining_min,running])
         
         timer.tick(ticking,inputs=[remaining_min,running],outputs=[timer_display,remaining_min,running])
     
