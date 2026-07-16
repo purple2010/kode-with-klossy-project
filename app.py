@@ -288,4 +288,4 @@ with gr.Blocks(css=css) as demo:
         notepad = gr.TextArea(label="Type your notes")
             
 
-demo.launch()
+demo.launch(theme=gr.themes.Soft())
