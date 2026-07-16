@@ -97,6 +97,10 @@ h1, h2, h3, p, label {
 }
 button {
     background: #d6baff !important;
+    color: #1a3d96 !important;
+}
+.chatbot {
+    background: #a2c8f5 !important;
 }
 """
 with gr.Blocks() as demo:
