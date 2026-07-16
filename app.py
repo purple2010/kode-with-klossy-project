@@ -103,12 +103,7 @@ textarea{
     background:#a2c8f5 !important;
     color: #1a3d96 !important;
 }
-.gr-textbox {
-    border: #a2c8f5  !important;
-}
-.gr-chatbot {
-    border: #a2c8f5  !important;
-}
+
 .message.bot {
     background: #7ca9de !important;
 }
