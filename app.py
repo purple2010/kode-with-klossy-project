@@ -144,9 +144,6 @@ textarea{
     justify-content: space-between !important;
     width: 100% !important;
 }
-.tabs {
-    width: 100% !important;
-}
 .tab-container > * {
     flex: 1 !important;
     display: flex !important;
@@ -154,6 +151,9 @@ textarea{
     text-align: center !important;
 }
 """
+#.tabs {
+#    width: 100% !important;
+#}
 with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot", elem_classes="study-btn"):
