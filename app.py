@@ -123,6 +123,7 @@ with gr.Blocks(css=css) as demo:
 
 
     with gr.Tab("Timer"):
+        gr.Markdown("# ⏲️ Countdown Timer")
         min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
         with gr.Row():
             start_btn = gr.Button("▶ Start")
