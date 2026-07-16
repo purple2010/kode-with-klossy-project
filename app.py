@@ -328,7 +328,7 @@ with gr.Blocks(css=css) as demo:
         gr.Markdown("## 📝 Drawing Book")
 
         drawing = gr.ImageEditor(
-            label="Draw here"
+            label="Draw here",
             elem_id="drawing-board"
         )
 
