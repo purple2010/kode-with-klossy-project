@@ -135,7 +135,7 @@ with gr.Blocks() as demo:
         min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
         with gr.Row():
             start_btn = gr.Button("▶ Start")
-            pause_btn = gr.Button("⏸ Pause")
+            pause_btn = gr.Button("⏸ Pause/Resume")
             reset_btn = gr.Button("🔄 Reset")
 
         timer_display = gr.Textbox(label="Timer",value="00:00", interactive=False)
