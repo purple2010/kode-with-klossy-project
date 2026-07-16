@@ -142,7 +142,8 @@ with gr.Blocks(css=css) as demo:
             value="",
             show_label=False,
             interactive=False,
-            scale = 520
+            scale = 0,
+            min_width=520
         )
 
         expression = gr.State("")
