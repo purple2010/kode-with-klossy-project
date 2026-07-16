@@ -77,6 +77,13 @@ def respond(message, history):
     )
     
     return response.choices[0].message.content.strip()
+spotify_widget = """
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/37i9dQZF1DWVceT0UosQME?si=Bipba0xYSJKrfJu6zNMUvg&nd=1&dlsi=7b06e1400f15475a"
+width="100%" height="700" frameBorder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+"""
 
 def update_music(url):
 
@@ -133,7 +140,7 @@ textarea{
 #studybot-chat,
 #studybot-chat .wrap,
 #studybot-chat .bubble-wrap {
-    background: # !important;
+    background: #ffffff !important;
 }
 .block {
     background: #d6baff !important;
@@ -232,12 +239,10 @@ with gr.Blocks(css=css) as demo:
     with gr.Tab("Music"):
 
         gr.Markdown("## 🎵 Music")
-
         music_url = gr.Textbox(label="Enter Spotify URL", placeholder="Paste a song, album, or playlist link here...")
-
         music_player = gr.HTML()
-
         music_url.change(update_music,inputs=music_url,outputs=music_player)
+        gr.HTML(spotify_widget)
     
     with gr.Tab("Calculator"):
             
