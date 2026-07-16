@@ -165,7 +165,7 @@ with gr.Blocks(css=css) as demo:
                 return "Error", ""
 
         with gr.Row():
-            clear_btn = gr.Button("C")
+            clear_btn = gr.Button("C", scale=0, min_width=60)
             back_btn = gr.Button("⌫")
             divide_btn = gr.Button("÷")
 
