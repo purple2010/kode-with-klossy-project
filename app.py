@@ -110,6 +110,12 @@ textarea{
 .message.user {
     background: #d6baff!important;
 }
+
+#studybot-chat,
+#studybot-chat .wrap,
+#studybot-chat .bubble-wrap {
+    background: #3b2a6b !important;
+}
 """
 with gr.Blocks(css=css) as demo:
 
@@ -119,7 +125,7 @@ with gr.Blocks(css=css) as demo:
 
         example_prompts = ["What's the difference between a list and a tuple?","Explain recursion with an example.","Help me debug this Python error."]
 
-        gr.ChatInterface(fn=respond, examples=example_prompts)
+        gr.ChatInterface(fn=respond, examples=example_prompts, chatbot=gr.Chatbot(elem_id="studybot-chat"))
 
 
     with gr.Tab("Timer"):
