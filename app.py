@@ -102,8 +102,11 @@ button {
 .ChatInterface {
     background: #a2c8f5 !important;
 }
+textarea{
+    background:#a2c8f5 !important;
+}
 """
-with gr.Blocks() as demo:
+with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot"):
         gr.Markdown("# 📚 StudyBot")
@@ -271,4 +274,4 @@ with gr.Blocks() as demo:
         notepad = gr.TextArea(label="Type your notes")
             
 
-demo.launch(css=css)
+demo.launch()
