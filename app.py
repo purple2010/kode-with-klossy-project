@@ -85,8 +85,21 @@ width="100%" height="700" frameBorder="0"
 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
 """
-
-with gr.Blocks() as demo:
+css = """
+body {
+    background: #511b96;
+}
+.gradio-container {
+    background: #a2c8f5;
+}
+h1, h2, h3, p, label {
+    color: #1a3d96;
+}
+button {
+    color: #d6baff;
+}
+"""
+with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot"):
         gr.Markdown("# 📚 StudyBot")
@@ -208,7 +221,7 @@ with gr.Blocks() as demo:
 
         gr.Markdown("---")
         gr.Markdown("## 📝 Notepad")
-        notepad = gr.TextArea(label="Type your notes...")
+        notepad = gr.TextArea(label="Type your notes")
             
 
 demo.launch()
