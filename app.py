@@ -99,7 +99,7 @@ button {
     background: #d6baff !important;
     color: #1a3d96 !important;
 }
-.chatbot {
+.ChatInterface {
     background: #a2c8f5 !important;
 }
 """
