@@ -217,80 +217,80 @@ with gr.Blocks(css=css) as demo:
     with gr.Tab("Calculator"):
             
         gr.Markdown("## 🧮 Calculator")
-        with gr.Column(elem_id="calc-container"):
-            display = gr.Textbox(
-                value="",
-                show_label=False,
-                interactive=False,
-                elem_id="calc-display"
-            )
+        
+        display = gr.Textbox(
+            value="",
+            show_label=False,
+            interactive=False,
+            elem_id="calc-display"
+        )
 
-            expression = gr.State("")
-    
-            def press(value, current):
-                current += value
-                return current, current
-    
-            def clear():
-                return "", ""
-    
-            def backspace(current):
-                current = current[:-1]
-                return current, current
-    
-            def calculate(current):
-                try:
-                    answer = str(eval(current))
-                    return answer, answer
-                except:
-                    return "Error", ""
-    
-            with gr.Row():
-                clear_btn = gr.Button("C", scale=0, min_width=160)
-                back_btn = gr.Button("⌫", scale=0, min_width=160)
-                divide_btn = gr.Button("÷", scale=0, min_width=160)
-    
-            with gr.Row():
-                btn7 = gr.Button("7", scale=0, min_width=120)
-                btn8 = gr.Button("8", scale=0, min_width=120)
-                btn9 = gr.Button("9", scale=0, min_width=120)
-                mult_btn = gr.Button("×", scale=0, min_width=120)
-    
-            with gr.Row():
-                btn4 = gr.Button("4", scale=0, min_width=120)
-                btn5 = gr.Button("5", scale=0, min_width=120)
-                btn6 = gr.Button("6", scale=0, min_width=120)
-                minus_btn = gr.Button("−", scale=0, min_width=120)
-    
-            with gr.Row():
-                btn1 = gr.Button("1", scale=0, min_width=120)
-                btn2 = gr.Button("2", scale=0, min_width=120)
-                btn3 = gr.Button("3", scale=0, min_width=120)
-                plus_btn = gr.Button("+", scale=0, min_width=120)
-    
-            with gr.Row():
-                btn0 = gr.Button("0", scale=0, min_width=160)
-                dot_btn = gr.Button(".", scale=0, min_width=160)
-                equal_btn = gr.Button("=", variant="primary", scale=0, min_width=160)
-    
-            btn0.click(lambda s: press("0", s), expression, [display, expression])
-            btn1.click(lambda s: press("1", s), expression, [display, expression])
-            btn2.click(lambda s: press("2", s), expression, [display, expression])
-            btn3.click(lambda s: press("3", s), expression, [display, expression])
-            btn4.click(lambda s: press("4", s), expression, [display, expression])
-            btn5.click(lambda s: press("5", s), expression, [display, expression])
-            btn6.click(lambda s: press("6", s), expression, [display, expression])
-            btn7.click(lambda s: press("7", s), expression, [display, expression])
-            btn8.click(lambda s: press("8", s), expression, [display, expression])
-            btn9.click(lambda s: press("9", s), expression, [display, expression])
-            plus_btn.click(lambda s: press("+", s), expression, [display, expression])
-            minus_btn.click(lambda s: press("-", s), expression, [display, expression])
-            mult_btn.click(lambda s: press("*", s), expression, [display, expression])
-            divide_btn.click(lambda s: press("/", s), expression, [display, expression])
-            dot_btn.click(lambda s: press(".", s), expression, [display, expression])
-            clear_btn.click(clear, outputs=[display, expression])
-            back_btn.click(backspace, expression, [display, expression])
-            equal_btn.click(calculate, expression, [display, expression])
+        expression = gr.State("")
+
+        def press(value, current):
+            current += value
+            return current, current
+
+        def clear():
+            return "", ""
+
+        def backspace(current):
+            current = current[:-1]
+            return current, current
+
+        def calculate(current):
+            try:
+                answer = str(eval(current))
+                return answer, answer
+            except:
+                return "Error", ""
+
+        with gr.Row():
+            clear_btn = gr.Button("C", scale=0, min_width=160)
+            back_btn = gr.Button("⌫", scale=0, min_width=160)
+            divide_btn = gr.Button("÷", scale=0, min_width=160)
+
+        with gr.Row():
+            btn7 = gr.Button("7", scale=0, min_width=120)
+            btn8 = gr.Button("8", scale=0, min_width=120)
+            btn9 = gr.Button("9", scale=0, min_width=120)
+            mult_btn = gr.Button("×", scale=0, min_width=120)
+
+        with gr.Row():
+            btn4 = gr.Button("4", scale=0, min_width=120)
+            btn5 = gr.Button("5", scale=0, min_width=120)
+            btn6 = gr.Button("6", scale=0, min_width=120)
+            minus_btn = gr.Button("−", scale=0, min_width=120)
+
+        with gr.Row():
+            btn1 = gr.Button("1", scale=0, min_width=120)
+            btn2 = gr.Button("2", scale=0, min_width=120)
+            btn3 = gr.Button("3", scale=0, min_width=120)
+            plus_btn = gr.Button("+", scale=0, min_width=120)
+
+        with gr.Row():
+            btn0 = gr.Button("0", scale=0, min_width=160)
+            dot_btn = gr.Button(".", scale=0, min_width=160)
+            equal_btn = gr.Button("=", variant="primary", scale=0, min_width=160)
+
+        btn0.click(lambda s: press("0", s), expression, [display, expression])
+        btn1.click(lambda s: press("1", s), expression, [display, expression])
+        btn2.click(lambda s: press("2", s), expression, [display, expression])
+        btn3.click(lambda s: press("3", s), expression, [display, expression])
+        btn4.click(lambda s: press("4", s), expression, [display, expression])
+        btn5.click(lambda s: press("5", s), expression, [display, expression])
+        btn6.click(lambda s: press("6", s), expression, [display, expression])
+        btn7.click(lambda s: press("7", s), expression, [display, expression])
+        btn8.click(lambda s: press("8", s), expression, [display, expression])
+        btn9.click(lambda s: press("9", s), expression, [display, expression])
+        plus_btn.click(lambda s: press("+", s), expression, [display, expression])
+        minus_btn.click(lambda s: press("-", s), expression, [display, expression])
+        mult_btn.click(lambda s: press("*", s), expression, [display, expression])
+        divide_btn.click(lambda s: press("/", s), expression, [display, expression])
+        dot_btn.click(lambda s: press(".", s), expression, [display, expression])
+        clear_btn.click(clear, outputs=[display, expression])
+        back_btn.click(backspace, expression, [display, expression])
+        equal_btn.click(calculate, expression, [display, expression])
 
     with gr.Tab("Notebook"):
 
