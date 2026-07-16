@@ -120,7 +120,11 @@ with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot"):
         gr.Markdown("# 📚 StudyBot")
-        gr.ChatInterface(respond)
+        # gr.ChatInterface(respond)
+
+        example_prompts = ["What's the difference between a list and a tuple?","Explain recursion with an example.","Help me debug this Python error."]
+
+        gr.ChatInterface(fn=respond, examples=example_prompts)
 
 
     with gr.Tab("Timer"):
