@@ -113,7 +113,6 @@ body {
 }
 .gradio-container {
     background: #a2c8f5 !important;
-    margin: auto !important;
 }
 h1, h2, h3, p, label {
     color: #1a3d96 !important;
