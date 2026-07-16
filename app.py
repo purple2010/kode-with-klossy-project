@@ -154,7 +154,7 @@ input[type="number"] {
     text-align: center !important;
 }
 
-.tabitem {
+.input-container {
     background: #a2c8f5 !important;
 }
 """
