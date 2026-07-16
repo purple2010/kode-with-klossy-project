@@ -142,6 +142,7 @@ with gr.Blocks(css=css) as demo:
             value="",
             show_label=False,
             interactive=False,
+            scale = 520
         )
 
         expression = gr.State("")
@@ -165,9 +166,9 @@ with gr.Blocks(css=css) as demo:
                 return "Error", ""
 
         with gr.Row():
-            clear_btn = gr.Button("C", scale=0, min_width=120)
-            back_btn = gr.Button("⌫", scale=0, min_width=120)
-            divide_btn = gr.Button("÷", scale=0, min_width=120)
+            clear_btn = gr.Button("C", scale=0, min_width=160)
+            back_btn = gr.Button("⌫", scale=0, min_width=160)
+            divide_btn = gr.Button("÷", scale=0, min_width=160)
 
         with gr.Row():
             btn7 = gr.Button("7", scale=0, min_width=120)
@@ -188,9 +189,9 @@ with gr.Blocks(css=css) as demo:
             plus_btn = gr.Button("+", scale=0, min_width=120)
 
         with gr.Row():
-            btn0 = gr.Button("0", scale=0, min_width=120)
-            dot_btn = gr.Button(".", scale=0, min_width=120)
-            equal_btn = gr.Button("=", variant="primary", scale=0, min_width=120)
+            btn0 = gr.Button("0", scale=0, min_width=160)
+            dot_btn = gr.Button(".", scale=0, min_width=160)
+            equal_btn = gr.Button("=", variant="primary", scale=0, min_width=160)
 
         btn0.click(lambda s: press("0", s), expression, [display, expression])
         btn1.click(lambda s: press("1", s), expression, [display, expression])
