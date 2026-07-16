@@ -131,6 +131,12 @@ input[type="number"] {
     max-width: 500px !important;
     box-sizing: border-box !important;
 }
+
+.tab-nav {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
 """
 with gr.Blocks(css=css) as demo:
 
