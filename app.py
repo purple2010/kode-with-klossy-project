@@ -80,7 +80,7 @@ def respond(message, history):
 spotify_widget = """
 <iframe style="border-radius:12px"
 src="https://open.spotify.com/embed/playlist/37i9dQZF1DWVceT0UosQME?si=Bipba0xYSJKrfJu6zNMUvg&nd=1&dlsi=7b06e1400f15475a"
-width="100%" height="700" frameBorder="0"
+width="100%" height="400" frameBorder="0"
 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
 """
@@ -100,7 +100,7 @@ def update_music(url):
         style="border-radius:12px"
         src="{embed_url}"
         width="100%"
-        height="700"
+        height="400"
         frameBorder="0"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
         </iframe>
@@ -110,8 +110,6 @@ def update_music(url):
         return """
         <h3>❌ Please enter a valid Spotify link</h3>
         """
-        
-# background: #d6baff !important;
 css = """
 body {
     background: #511b96 !important;
@@ -123,20 +121,23 @@ h1, h2, h3, p, label {
     color: #1a3d96 !important;
 }
 button {
+    background: #d6baff !important;
     color: #1a3d96 !important;
 }
 textarea{
     background:#a2c8f5 !important;
     color: #1a3d96 !important;
 }
-
 .message.bot {
     background: #7ca9de !important;
 }
 .message.user {
     background: #d6baff!important;
 }
-
+#drawing-board button {
+    background: unset !important;
+    color: unset !important;
+}
 #studybot-chat,
 #studybot-chat .wrap,
 #studybot-chat .bubble-wrap {
@@ -328,6 +329,7 @@ with gr.Blocks(css=css) as demo:
 
         drawing = gr.ImageEditor(
             label="Draw here"
+            elem_id="drawing-board"
         )
 
         gr.Markdown("---")
