@@ -126,12 +126,9 @@ input[type="number"] {
     color: #1a3d96 !important;
 }
 
-#calc-container {
-    width: fit-content !important;
-}
-
 #calc-display textarea {
-    width: 100% !important;
+    width: 500px !important;
+    max-width: 500px !important;
     box-sizing: border-box !important;
 }
 """
