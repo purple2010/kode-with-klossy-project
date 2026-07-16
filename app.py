@@ -155,10 +155,7 @@ textarea{
     text-align: center !important;
 }
 """
-with gr.Blocks(
-    css=css,
-    fill_width=False
-) as demo:
+with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot", elem_classes="study-btn"):
         gr.Markdown("# 📚 StudyBot")
