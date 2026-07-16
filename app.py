@@ -63,7 +63,7 @@ def respond(message, history):
         cleaned_chunks
     )
     context = "\n".join(top_chunks)
-    messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python and explain other coding concepts. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
+    messages = [{"role": "system", "content": f"You are a helpful chatbot that can teach Python, explain other coding concepts, give useful tips on how to study and make study timetable according to users needs. Use the following knowledge base when answering. Knowledge Base:{context}. If the answer is not contained in the knowledge base, you may use your own knowledge."}]
     
     if history:
         messages.extend(history)
@@ -113,7 +113,6 @@ body {
 }
 .gradio-container {
     background: #a2c8f5 !important;
-    max-width: 1100px !important;
     margin: auto !important;
 }
 h1, h2, h3, p, label {
