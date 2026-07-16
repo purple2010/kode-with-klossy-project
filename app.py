@@ -126,16 +126,32 @@ input[type="number"] {
     color: #1a3d96 !important;
 }
 
+#calc-display,
 #calc-display textarea {
     width: 500px !important;
     max-width: 500px !important;
     box-sizing: border-box !important;
 }
 
+#calc-display {
+    flex-grow: 0 !important;
+}
+
 .tab-nav {
     display: flex !important;
     justify-content: space-between !important;
     width: 100% !important;
+}
+
+.tabs {
+    width: 100% !important;
+}
+
+.tab-nav > * {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    text-align: center !important;
 }
 """
 with gr.Blocks(css=css) as demo:
