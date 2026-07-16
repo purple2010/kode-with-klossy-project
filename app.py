@@ -99,11 +99,21 @@ button {
     background: #d6baff !important;
     color: #1a3d96 !important;
 }
-.ChatInterface {
-    background: #a2c8f5 !important;
-}
 textarea{
     background:#a2c8f5 !important;
+    color: #1a3d96 !important;
+}
+.gr-textbox {
+    background: #a2c8f5  !important;
+}
+.gr-chatbot {
+    background: #a2c8f5 !important;
+}
+.message.bot {
+    background: #7ca9de !important;
+}
+.message.user {
+    background: #d6baff!important;
 }
 """
 with gr.Blocks(css=css) as demo:
