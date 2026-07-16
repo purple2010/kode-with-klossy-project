@@ -165,32 +165,32 @@ with gr.Blocks(css=css) as demo:
                 return "Error", ""
 
         with gr.Row():
-            clear_btn = gr.Button("C", scale=0, min_width=60)
-            back_btn = gr.Button("⌫")
-            divide_btn = gr.Button("÷")
+            clear_btn = gr.Button("C", scale=0, min_width=120)
+            back_btn = gr.Button("⌫", scale=0, min_width=120)
+            divide_btn = gr.Button("÷", scale=0, min_width=120)
 
         with gr.Row():
-            btn7 = gr.Button("7")
-            btn8 = gr.Button("8")
-            btn9 = gr.Button("9")
-            mult_btn = gr.Button("×")
+            btn7 = gr.Button("7", scale=0, min_width=120)
+            btn8 = gr.Button("8", scale=0, min_width=120)
+            btn9 = gr.Button("9", scale=0, min_width=120)
+            mult_btn = gr.Button("×", scale=0, min_width=120)
 
         with gr.Row():
-            btn4 = gr.Button("4")
-            btn5 = gr.Button("5")
-            btn6 = gr.Button("6")
-            minus_btn = gr.Button("−")
+            btn4 = gr.Button("4", scale=0, min_width=120)
+            btn5 = gr.Button("5", scale=0, min_width=120)
+            btn6 = gr.Button("6", scale=0, min_width=120)
+            minus_btn = gr.Button("−", scale=0, min_width=120)
 
         with gr.Row():
-            btn1 = gr.Button("1")
-            btn2 = gr.Button("2")
-            btn3 = gr.Button("3")
-            plus_btn = gr.Button("+")
+            btn1 = gr.Button("1", scale=0, min_width=120)
+            btn2 = gr.Button("2", scale=0, min_width=120)
+            btn3 = gr.Button("3", scale=0, min_width=120)
+            plus_btn = gr.Button("+", scale=0, min_width=120)
 
         with gr.Row():
-            btn0 = gr.Button("0")
-            dot_btn = gr.Button(".")
-            equal_btn = gr.Button("=", variant="primary")
+            btn0 = gr.Button("0", scale=0, min_width=120)
+            dot_btn = gr.Button(".", scale=0, min_width=120)
+            equal_btn = gr.Button("=", variant="primary", scale=0, min_width=120)
 
         btn0.click(lambda s: press("0", s), expression, [display, expression])
         btn1.click(lambda s: press("1", s), expression, [display, expression])
