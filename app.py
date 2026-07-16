@@ -105,6 +105,7 @@ with gr.Blocks(css=css) as demo:
         gr.Markdown("# 📚 StudyBot")
         gr.ChatInterface(respond)
 
+    '''    
     with gr.Tab("Timer"):
         gr.Markdown("## ⏱ Timer")
         minutes_input = gr.Number(label="Duration (in minutes)", value=1, precision=0)
@@ -129,7 +130,72 @@ with gr.Blocks(css=css) as demo:
             yield "Time's up!"
 
         start.click(run_countdown, inputs=minutes_input, outputs=timer_display)
+        '''
+    with gr.Tab("Timer"):
+        min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
+        with gr.Row():
+            start = gr.Button("▶ Start")
+            pause = gr.Button("⏸ Pause")
+            reset = gr.Button("🔄 Reset")
 
+        timer_display = gr.Textbox(label="Timer",value="00:00", interactive=False)
+
+        remaining_min = gr.State(0)
+        original_min = gr.State(0)
+        running = gr.State(False)
+
+        timer = gr.Timer(1)
+
+        def start_timer(minutes):
+            seconds = int(minutes * 60)
+            return (
+                f"{seconds//60:02d}:{seconds%60:02d}",
+                seconds,
+                seconds,
+                True
+            )
+
+        def ticking(seconds, running):
+            if not running:
+                return (
+                    gr.update(),
+                    seconds,
+                    running
+                )
+
+            if seconds <= 0:
+                return (
+                    "Time's up!",
+                    0,
+                    False
+                )
+
+            seconds -= 1
+
+            return (
+                f"{seconds//60:02d}:{seconds%60:02d}",
+                seconds,
+                True
+            )
+
+        def pause(running):
+            return not running
+
+        def reset(original):
+            return (
+                f"{original//60:02d}:{original%60:02d}",
+                original,
+                False
+            )
+
+        start_btn.click(start, inputs=min_input, outputs=[timer_display,remaining_min,original_min,running])
+
+        pause_btn.click(pause,inputs=running,outputs=running)
+
+        reset_btn.click(reset,inputs=original_min,outputs=[timer_display,remaining_min,running])
+        
+        timer.tick(ticking,inputs=[remaining_min,running],outputs=[timer_display,remaining_min,running])
+    
     with gr.Tab("Music"):
 
         gr.Markdown("## 🎵 Music")
