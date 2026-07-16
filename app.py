@@ -99,7 +99,7 @@ button {
     color: #d6baff;
 }
 """
-with gr.Blocks(css=css) as demo:
+with gr.Blocks() as demo:
 
     with gr.Tab("Chatbot"):
         gr.Markdown("# 📚 StudyBot")
@@ -134,9 +134,9 @@ with gr.Blocks(css=css) as demo:
     with gr.Tab("Timer"):
         min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
         with gr.Row():
-            start = gr.Button("▶ Start")
-            pause = gr.Button("⏸ Pause")
-            reset = gr.Button("🔄 Reset")
+            start_btn = gr.Button("▶ Start")
+            pause_btn = gr.Button("⏸ Pause")
+            reset_btn = gr.Button("🔄 Reset")
 
         timer_display = gr.Textbox(label="Timer",value="00:00", interactive=False)
 
@@ -188,11 +188,11 @@ with gr.Blocks(css=css) as demo:
                 False
             )
 
-        start.click(start, inputs=min_input, outputs=[timer_display,remaining_min,original_min,running])
+        start_btn.click(start, inputs=min_input, outputs=[timer_display,remaining_min,original_min,running])
 
-        pause.click(pause,inputs=running,outputs=running)
+        pause_btn.click(pause,inputs=running,outputs=running)
 
-        reset.click(reset,inputs=original_min,outputs=[timer_display,remaining_min,running])
+        reset_btn.click(reset,inputs=original_min,outputs=[timer_display,remaining_min,running])
         
         timer.tick(ticking,inputs=[remaining_min,running],outputs=[timer_display,remaining_min,running])
     
@@ -292,4 +292,4 @@ with gr.Blocks(css=css) as demo:
         notepad = gr.TextArea(label="Type your notes")
             
 
-demo.launch()
+demo.launch(css=css)
