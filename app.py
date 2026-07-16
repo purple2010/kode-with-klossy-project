@@ -53,8 +53,7 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
     top_chunks.append(text_chunks[i])
 
   return top_chunks
-
-
+`
 client = InferenceClient("Qwen/Qwen3-4B-Instruct-2507")
 
 def respond(message, history):
@@ -77,6 +76,7 @@ def respond(message, history):
     )
     
     return response.choices[0].message.content.strip()
+
 spotify_widget = """
 <iframe style="border-radius:12px"
 src="https://open.spotify.com/embed/playlist/37i9dQZF1DWVceT0UosQME?si=Bipba0xYSJKrfJu6zNMUvg&nd=1&dlsi=7b06e1400f15475a"
@@ -84,7 +84,6 @@ width="100%" height="400" frameBorder="0"
 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
 """
-
 def update_music(url):
 
     if "spotify.com" in url:
@@ -92,9 +91,7 @@ def update_music(url):
             "open.spotify.com",
             "open.spotify.com/embed"
         )
-
         embed_url += "?utm_source=generator&cache=" + str(time.time())
-
         return f"""
         <iframe 
         style="border-radius:12px"
@@ -105,11 +102,11 @@ def update_music(url):
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
         </iframe>
         """
-
     else:
         return """
         <h3>❌ Please enter a valid Spotify link</h3>
         """
+
 css = """
 body {
     background: #511b96 !important;
@@ -120,7 +117,7 @@ body {
 h1, h2, h3, p, label {
     color: #1a3d96 !important;
 }
-button {
+.study-btn button {
     background: #d6baff !important;
     color: #1a3d96 !important;
 }
@@ -133,10 +130,6 @@ textarea{
 }
 .message.user {
     background: #d6baff!important;
-}
-#drawing-board button {
-    background: initial !important;
-    color: initial !important;
 }
 #studybot-chat,
 #studybot-chat .wrap,
@@ -163,7 +156,7 @@ textarea{
 """
 with gr.Blocks(css=css) as demo:
 
-    with gr.Tab("Chatbot"):
+    with gr.Tab("Chatbot", elem_classes="study-btn"):
         gr.Markdown("# 📚 StudyBot")
 
         example_prompts = ["What's the difference between a list and a tuple?","Explain recursion with an example.","Help me debug this Python error."]
@@ -171,10 +164,10 @@ with gr.Blocks(css=css) as demo:
         gr.ChatInterface(fn=respond, examples=example_prompts, chatbot=gr.Chatbot(elem_id="studybot-chat"))
 
 
-    with gr.Tab("Timer"):
+    with gr.Tab("Timer", elem_classes="study-btn"):
         gr.Markdown("# ⏲️ Countdown Timer")
         min_input = gr.Number(label="Duration (minutes)", value=1, precision=0)
-        with gr.Row():
+        with gr.Row(scale=1):
             start_btn = gr.Button("▶ Start")
             pause_btn = gr.Button("⏸ Pause/Resume")
             reset_btn = gr.Button("🔄 Reset")
@@ -237,7 +230,7 @@ with gr.Blocks(css=css) as demo:
         
         timer.tick(ticking,inputs=[remaining_min,running],outputs=[timer_display,remaining_min,running])
     
-    with gr.Tab("Music"):
+    with gr.Tab("Music", elem_classes="study-btn"):
 
         gr.Markdown("## 🎵 Music")
         music_url = gr.Textbox(label="Enter Spotify URL", placeholder="Paste a song, album, or playlist link here...")
@@ -276,30 +269,30 @@ with gr.Blocks(css=css) as demo:
             except:
                 return "Error", ""
 
-        with gr.Row():
+        with gr.Row(scale=1):
             clear_btn = gr.Button("C")
             back_btn = gr.Button("⌫")
             divide_btn = gr.Button("÷")
 
-        with gr.Row():
+        with gr.Row(scale=1):
             btn7 = gr.Button("7")
             btn8 = gr.Button("8")
             btn9 = gr.Button("9")
             mult_btn = gr.Button("×")
 
-        with gr.Row():
+        with gr.Row(scale=1):
             btn4 = gr.Button("4")
             btn5 = gr.Button("5")
             btn6 = gr.Button("6")
             minus_btn = gr.Button("−")
 
-        with gr.Row():
+        with gr.Row(scale=1):
             btn1 = gr.Button("1")
             btn2 = gr.Button("2")
             btn3 = gr.Button("3")
             plus_btn = gr.Button("+")
 
-        with gr.Row():
+        with gr.Row(scale=1):
             btn0 = gr.Button("0")
             dot_btn = gr.Button(".")
             equal_btn = gr.Button("=", variant="primary")
