@@ -80,7 +80,7 @@ def respond(message, history):
 
 spotify_widget = """
 <iframe style="border-radius:12px"
-src="https://open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH?utm_source=generator"
+src="https://open.spotify.com/embed/playlist/37i9dQZF1DWVceT0UosQME?si=Bipba0xYSJKrfJu6zNMUvg&nd=1&dlsi=7b06e1400f15475a"
 width="100%" height="700" frameBorder="0"
 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
