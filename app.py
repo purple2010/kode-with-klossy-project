@@ -113,6 +113,8 @@ body {
 }
 .gradio-container {
     background: #a2c8f5 !important;
+    max-width: 1100px !important;
+    margin: auto !important;
 }
 h1, h2, h3, p, label {
     color: #1a3d96 !important;
@@ -154,7 +156,10 @@ textarea{
     text-align: center !important;
 }
 """
-with gr.Blocks(css=css) as demo:
+with gr.Blocks(
+    css=css,
+    fill_width=False
+) as demo:
 
     with gr.Tab("Chatbot", elem_classes="study-btn"):
         gr.Markdown("# 📚 StudyBot")
@@ -269,30 +274,30 @@ with gr.Blocks(css=css) as demo:
             except:
                 return "Error", ""
 
-        with gr.Row(scale=1):
+        with gr.Row():
             clear_btn = gr.Button("C")
             back_btn = gr.Button("⌫")
             divide_btn = gr.Button("÷")
 
-        with gr.Row(scale=1):
+        with gr.Row():
             btn7 = gr.Button("7")
             btn8 = gr.Button("8")
             btn9 = gr.Button("9")
             mult_btn = gr.Button("×")
 
-        with gr.Row(scale=1):
+        with gr.Row():
             btn4 = gr.Button("4")
             btn5 = gr.Button("5")
             btn6 = gr.Button("6")
             minus_btn = gr.Button("−")
 
-        with gr.Row(scale=1):
+        with gr.Row():
             btn1 = gr.Button("1")
             btn2 = gr.Button("2")
             btn3 = gr.Button("3")
             plus_btn = gr.Button("+")
 
-        with gr.Row(scale=1):
+        with gr.Row():
             btn0 = gr.Button("0")
             dot_btn = gr.Button(".")
             equal_btn = gr.Button("=", variant="primary")
