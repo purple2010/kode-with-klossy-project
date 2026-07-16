@@ -137,7 +137,7 @@ input[type="number"] {
     flex-grow: 0 !important;
 }
 
-.tab-nav {
+.tab-container {
     display: flex !important;
     justify-content: space-between !important;
     width: 100% !important;
@@ -147,11 +147,15 @@ input[type="number"] {
     width: 100% !important;
 }
 
-.tab-nav > * {
+.tab-container > * {
     flex: 1 !important;
     display: flex !important;
     justify-content: center !important;
     text-align: center !important;
+}
+
+.tabitem {
+    background: #a2c8f5 !important;
 }
 """
 with gr.Blocks(css=css) as demo:
