@@ -220,7 +220,7 @@ with gr.Blocks(css=css) as demo:
     with gr.Tab("Calculator"):
             
         gr.Markdown("## 🧮 Calculator")
-        with gr.Column(elem_id=“calc-container”):
+        with gr.Column(elem_id="calc-container"):
             display = gr.Textbox(
                 value="",
                 show_label=False,
