@@ -85,6 +85,7 @@ width="100%" height="700" frameBorder="0"
 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
 """
+# background: #d6baff !important;
 css = """
 body {
     background: #511b96 !important;
@@ -96,7 +97,6 @@ h1, h2, h3, p, label {
     color: #1a3d96 !important;
 }
 button {
-    background: #d6baff !important;
     color: #1a3d96 !important;
 }
 textarea{
@@ -114,55 +114,30 @@ textarea{
 #studybot-chat,
 #studybot-chat .wrap,
 #studybot-chat .bubble-wrap {
-    background: #3b2a6b !important;
+    background: # !important;
 }
-
 .block {
     background: #d6baff !important;
 }
-
-input[type="number"] {
-    background: #a2c8f5 !important;
-    color: #1a3d96 !important;
-}
-
-#calc-display,
-#calc-display textarea {
-    width: 500px !important;
-    max-width: 500px !important;
-    box-sizing: border-box !important;
-}
-
-#calc-display {
-    flex-grow: 0 !important;
-}
-
 .tab-container {
     display: flex !important;
     justify-content: space-between !important;
     width: 100% !important;
 }
-
 .tabs {
     width: 100% !important;
 }
-
 .tab-container > * {
     flex: 1 !important;
     display: flex !important;
     justify-content: center !important;
     text-align: center !important;
 }
-
-.input-container {
-    background: #a2c8f5 !important;
-}
 """
 with gr.Blocks(css=css) as demo:
 
     with gr.Tab("Chatbot"):
         gr.Markdown("# 📚 StudyBot")
-        # gr.ChatInterface(respond)
 
         example_prompts = ["What's the difference between a list and a tuple?","Explain recursion with an example.","Help me debug this Python error."]
 
@@ -272,32 +247,32 @@ with gr.Blocks(css=css) as demo:
                 return "Error", ""
 
         with gr.Row():
-            clear_btn = gr.Button("C", scale=0, min_width=160)
-            back_btn = gr.Button("⌫", scale=0, min_width=160)
-            divide_btn = gr.Button("÷", scale=0, min_width=160)
+            clear_btn = gr.Button("C")
+            back_btn = gr.Button("⌫")
+            divide_btn = gr.Button("÷")
 
         with gr.Row():
-            btn7 = gr.Button("7", scale=0, min_width=120)
-            btn8 = gr.Button("8", scale=0, min_width=120)
-            btn9 = gr.Button("9", scale=0, min_width=120)
-            mult_btn = gr.Button("×", scale=0, min_width=120)
+            btn7 = gr.Button("7")
+            btn8 = gr.Button("8")
+            btn9 = gr.Button("9")
+            mult_btn = gr.Button("×")
 
         with gr.Row():
-            btn4 = gr.Button("4", scale=0, min_width=120)
-            btn5 = gr.Button("5", scale=0, min_width=120)
-            btn6 = gr.Button("6", scale=0, min_width=120)
-            minus_btn = gr.Button("−", scale=0, min_width=120)
+            btn4 = gr.Button("4")
+            btn5 = gr.Button("5")
+            btn6 = gr.Button("6")
+            minus_btn = gr.Button("−")
 
         with gr.Row():
-            btn1 = gr.Button("1", scale=0, min_width=120)
-            btn2 = gr.Button("2", scale=0, min_width=120)
-            btn3 = gr.Button("3", scale=0, min_width=120)
-            plus_btn = gr.Button("+", scale=0, min_width=120)
+            btn1 = gr.Button("1")
+            btn2 = gr.Button("2")
+            btn3 = gr.Button("3")
+            plus_btn = gr.Button("+")
 
         with gr.Row():
-            btn0 = gr.Button("0", scale=0, min_width=160)
-            dot_btn = gr.Button(".", scale=0, min_width=160)
-            equal_btn = gr.Button("=", variant="primary", scale=0, min_width=160)
+            btn0 = gr.Button("0")
+            dot_btn = gr.Button(".")
+            equal_btn = gr.Button("=", variant="primary")
 
         btn0.click(lambda s: press("0", s), expression, [display, expression])
         btn1.click(lambda s: press("1", s), expression, [display, expression])
