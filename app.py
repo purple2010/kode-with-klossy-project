@@ -146,7 +146,7 @@ with gr.Blocks() as demo:
 
         timer = gr.Timer(1)
 
-        def start_timer(minutes):
+        def start(minutes):
             seconds = int(minutes * 60)
             return (
                 f"{seconds//60:02d}:{seconds%60:02d}",
