@@ -135,7 +135,7 @@ textarea{
     background: #d6baff!important;
 }
 #drawing-board button {
-    background: none !important;
+    all: revert !important;
 }
 #studybot-chat,
 #studybot-chat .wrap,
