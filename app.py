@@ -96,7 +96,7 @@ h1, h2, h3, p, label {
     color: #1a3d96 !important;
 }
 button {
-    color: #d6baff !important;
+    background: #d6baff !important;
 }
 """
 with gr.Blocks() as demo:
