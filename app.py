@@ -116,6 +116,15 @@ textarea{
 #studybot-chat .bubble-wrap {
     background: #3b2a6b !important;
 }
+
+.block {
+    background: #d6baff !important;
+}
+
+input[type="number"] {
+    background: #a2c8f5 !important;
+    color: #1a3d96 !important;
+}
 """
 with gr.Blocks(css=css) as demo:
 
