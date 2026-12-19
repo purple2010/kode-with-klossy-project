@@ -60,7 +60,7 @@ We used Python, Gradio, Hugging Face Spaces, Hugging Face Inference API (Qwen3-4
 3. I wrote the CSS that spreads the tabs evenly across the full width of the page and sets their background colors.
 4. I reworked the calculator's layout including sizing the display and buttons so it fit cleanly on the page.
 
-My commits appear under "Sonika Arnoori" (made through Hugging Face). You can also see them in the [original commit history on Hugging Face](https://huggingface.co/spaces/kode-with-klossy/2.3-groupC3-capstone/commits/main?p=0)
+My commits appear under "Sonika Arnoori" (made through Hugging Face). You can also see them in the [original commit history on Hugging Face.](https://huggingface.co/spaces/kode-with-klossy/2.3-groupC3-capstone/commits/main?p=0)
 
 ## What's next
 
